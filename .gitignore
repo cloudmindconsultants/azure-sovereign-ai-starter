@@ -1,0 +1,17 @@
+# Compiled ARM / Bicep artifacts
+*.json
+!main.json
+
+# Azure & Terraform state / secrets
+.azure/
+.env
+.env.*
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
