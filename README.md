@@ -55,6 +55,15 @@ az deployment group create \
 
 ---
 
+## YouTube Series Index
+
+| Episode | Topic | Starter Folder |
+| :--- | :--- | :--- |
+| **Episode 01** | Why Your Azure OpenAI Deployment Is Still Exposed (UK South Private Endpoint & Private DNS) | [Root (`./main.bicep`)](./main.bicep) |
+| **Episode 02** | Kill Azure OpenAI API Keys Forever: Entra ID RBAC, Managed Identity & Deny Policy | [`./episode-02-entra-rbac`](./episode-02-entra-rbac/README.md) |
+
+---
+
 ## Architecture Walkthrough & Next Steps
 
 - **Watch the Step-by-Step Walkthrough on YouTube:** [Cloudmind Consultants (`@CloudmindConsultants`)](https://www.youtube.com/@CloudmindConsultants)
