@@ -61,6 +61,7 @@ az deployment group create \
 | :--- | :--- | :--- |
 | **Episode 01** | Why Your Azure OpenAI Deployment Is Still Exposed (UK South Private Endpoint & Private DNS) | [Root (`./main.bicep`)](./main.bicep) |
 | **Episode 02** | Kill Azure OpenAI API Keys Forever: Entra ID RBAC, Managed Identity & Deny Policy | [`./episode-02-entra-rbac`](./episode-02-entra-rbac/README.md) |
+| **Episode 03** | Azure APIM as an Enterprise AI Gateway: Token Limits, UK Failover & Chargeback | [`./episode-03-apim-ai-gateway`](./episode-03-apim-ai-gateway/README.md) |
 
 ---
 

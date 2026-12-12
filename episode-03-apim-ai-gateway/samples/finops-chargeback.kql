@@ -1,0 +1,14 @@
+// FinOps Department Chargeback Query (Application Insights / Log Analytics)
+// Aggregates Prompt, Completion, and Total Tokens emitted by <azure-openai-emit-token-metric>
+customMetrics
+| where timestamp > ago(30d)
+| where name in ("Prompt Tokens", "Completion Tokens", "Total Tokens")
+| extend Department = tostring(customDimensions["Department"])
+| extend SubscriptionId = tostring(customDimensions["Subscription ID"])
+| summarize
+    PromptTokens = sumif(value, name == "Prompt Tokens"),
+    CompletionTokens = sumif(value, name == "Completion Tokens"),
+    TotalTokens = sumif(value, name == "Total Tokens"),
+    RequestCalls = countif(name == "Total Tokens")
+    by Department, SubscriptionId
+| order by TotalTokens desc

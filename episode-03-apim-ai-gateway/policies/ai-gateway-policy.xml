@@ -1,0 +1,41 @@
+<policies>
+    <inbound>
+        <base />
+        <!-- Zero-key Managed Identity token acquisition scoped to Azure Cognitive Services -->
+        <authentication-managed-identity resource="https://cognitiveservices.azure.com" output-token-variable-name="msi-access-token" ignore-error="false" />
+        <set-header name="Authorization" exists-action="override">
+            <value>@("Bearer " + (string)context.Variables["msi-access-token"])</value>
+        </set-header>
+
+        <!-- Per-department / subscription Token-Per-Minute (TPM) rate limit -->
+        <azure-openai-token-limit
+            counter-key="@(context.Subscription.Id)"
+            tokens-per-minute="20000"
+            estimate-prompt-tokens="true"
+            remaining-tokens-header-name="x-remaining-tokens"
+            tokens-consumed-header-name="x-tokens-consumed"
+            retry-after-header-name="Retry-After" />
+
+        <!-- Emit prompt, completion & total token customMetrics tagged by Department -->
+        <azure-openai-emit-token-metric namespace="Cloudmind.AIGateway">
+            <dimension name="Subscription ID" value="@(context.Subscription.Id)" />
+            <dimension name="Department" value="@(context.Subscription.Name)" />
+            <dimension name="API ID" value="@(context.Api.Id)" />
+        </azure-openai-emit-token-metric>
+
+        <!-- Route to UK-sovereign failover pool (Priority 1: UK South, Priority 2: UK West) -->
+        <set-backend-service backend-id="uk-sovereign-openai-pool" />
+    </inbound>
+    <backend>
+        <!-- buffer-request-body="true" is mandatory so POST payloads replay cleanly on failover -->
+        <retry condition="@(context.Response.StatusCode == 429 || context.Response.StatusCode >= 500)" count="2" interval="1" first-fast-retry="true">
+            <forward-request buffer-request-body="true" />
+        </retry>
+    </backend>
+    <outbound>
+        <base />
+    </outbound>
+    <on-error>
+        <base />
+    </on-error>
+</policies>
